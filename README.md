@@ -1,95 +1,202 @@
-# Climate Risk and Health Prediction
+DSA 2.0 – Data Science and Machine Learning Capstone Projects
 
-This project predicts if a death record is climate sensitive, using age, gender, zone, location, date, temperature and rainfall. The data is from eastern Uganda (2007 to 2022).
+Group: 175
+Repository: Data Science and Machine Learning Capstone Projects
+Author/Contributor: Florence Chinyere
 
-## What we need to deliver
-1. Jupyter notebooks showing the full machine learning steps
-2. Visualizations of the main patterns
-3. Model results and comparison
-4. Summary of findings and recommendations
-5. Explanation of what we did and why
+1. Project Overview
 
-## About the problem
-- Type: classification (two classes)
-- Target: `is_climate_sensitive` (1 = yes, 0 = no)
-- Rows in train data: 3,146
-- About 65% of records are 1 and 35% are 0
-- Metrics: accuracy, precision, recall, F1 score, ROC-AUC
-- The train data is split into training and validation sets. The test file is not used.
+This repository contains two Data Science and Machine Learning capstone projects completed as part of the DSA 2.0 programme.
 
-## Folders
-```climate/
+The projects demonstrate practical applications of data analysis, data preprocessing, exploratory data analysis, feature engineering, machine learning, model evaluation, and results interpretation.
+
+Projects Included
+
+1. Climate Risk Analysis and Prediction
+2. Financial Stress Prediction Using Mobile Money Data
+
+---
+
+PROJECT 1: CLIMATE RISK ANALYSIS AND PREDICTION
+
+2. Project Overview
+
+This project investigates the relationship between climate-related variables and recorded deaths, using demographic and weather-related information to develop a predictive machine learning model.
+
+The project explores whether available demographic and climate features can help distinguish climate-sensitive deaths from non-climate-sensitive deaths.
+
+Objectives
+
+- Examine patterns in the available mortality and climate data.
+- Investigate differences across age groups and geographical locations.
+- Explore temperature and rainfall patterns.
+- Identify relationships between demographic, temporal and weather-related variables.
+- Develop and evaluate machine learning models.
+- Interpret model performance and identify limitations.
+
+3. Methodology
+
+The project followed a structured machine learning workflow:
+
+1. Data loading and inspection.
+2. Data cleaning and preprocessing.
+3. Exploratory Data Analysis (EDA).
+4. Data visualization.
+5. Feature engineering.
+6. Model development and comparison.
+7. Model evaluation and optimization.
+8. Interpretation of results.
+
+4. Model Performance
+
+The Gradient Boosting model produced the following evaluation results:
+
+Evaluation Metric| Result
+Accuracy| 75.71%
+Precision| 77.17%
+Recall| 89.02%
+F1-score| 82.67%
+ROC-AUC| 84.02%
+Average Precision| 90.49%
+Training ROC-AUC| 85.34%
+Cross-validation ROC-AUC| 81.76%
+
+Key Findings
+
+- The model distinguished climate-sensitive from non-climate-sensitive deaths better than random guessing.
+- It identified more cases than a simple age-based rule.
+- Age and a change in labelling around 2018 were the strongest predictive signals.
+- The available weather data did not establish a clear weather effect on the target.
+- The findings do not establish that weather has no effect.
+
+Limitations and Recommendations
+
+The model should not be used to predict years after 2022 without further validation because the labelling pattern may change.
+
+Recommendations include:
+
+1. Use the model only as a screening tool, particularly for children under five and adults aged 65 and above.
+2. Investigate the change in labelling around 2018, especially for babies.
+3. Improve climate data by incorporating rainfall and temperature measurements for the 7, 14 and 30 days preceding each recorded death, alongside flood and drought indicators.
+4. Include additional individual-level information such as cause of death, health conditions and occupation.
+5. Select prediction thresholds according to the needs of the health team.
+6. Collect more data for underrepresented age groups and districts other than Iganga.
+
+5. Project 1 Folder
+
+"climate_risk/"
+
+The folder contains:
+
+- "data/" – Raw and processed datasets.
+- "notebooks/" – Data cleaning, visualization, EDA, feature engineering, modelling and evaluation notebooks.
+- "models/" – Saved machine learning model.
+- "reports/" – Evaluation metrics, model comparisons and visualization figures.
+- "final_report.md" – Written project report.
+
+---
+
+PROJECT 2: FINANCIAL STRESS PREDICTION USING MOBILE MONEY DATA
+
+6. Project Overview
+
+This project uses six months of mobile-money transaction history to predict customers who may experience liquidity stress within the next 30 days.
+
+The project is designed as a supervised binary classification problem.
+
+Prediction Target
+
+- 0: No liquidity stress.
+- 1: Potential liquidity stress.
+
+Objectives
+
+- Analyse mobile-money transaction patterns.
+- Identify behavioural indicators associated with potential financial hardship.
+- Prepare and transform transaction data for machine learning.
+- Develop a supervised classification model.
+- Evaluate model performance.
+- Support early identification of customers who may require financial assistance.
+
+7. Methodology
+
+The project follows a machine learning workflow involving:
+
+1. Data loading and inspection.
+2. Exploratory Data Analysis.
+3. Data cleaning and preprocessing.
+4. Feature engineering.
+5. Model development and comparison.
+6. Model evaluation and optimization.
+7. Prediction and interpretation.
+8. Application development.
+
+8. Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Joblib
+- Jupyter Notebook
+- Streamlit
+
+9. Project 2 Folder
+
+"Project_2_Financial_Stress/"
+
+The folder contains:
+
+- "App.py" – Streamlit application.
+- "Financial Stress (Capstone Project).ipynb" – Main project notebook.
+- "README.md" – Project documentation.
+- "requirements.txt" – Python dependencies.
+- "financial_stress_model.joblib" – Saved machine learning model.
+- "feature_columns.joblib" – Saved feature information.
+- "risk_threshold.joblib" – Saved prediction threshold.
+- "artifacts/" – Supporting project artifacts directory.
+
+---
+
+10. Repository Structure
+
+DSA-2.0-Data-Science-and-Machine-Learning-Capstone-Project-Group-175/
+│
 ├── README.md
-├── data/
-│   ├── raw/
- original files (not changed)
-│   └── processed/   cleaned data and final data for modeling
-├── notebooks/
-│   ├── 01_data_cleaning.ipynb
-│   ├── 02_visualization.ipynb
-│   ├── 03_eda.ipynb
-│   ├── 04_feature_engineering.ipynb
-│   ├── 05_modeling.ipynb
-│   └── 06_evaluation_optimization.ipynb
-├── models/
-saved models and model info
-└── reports/
-final report, scores and charts (figures/)
-```
+│
+├── climate_risk/
+│   ├── data/
+│   │   ├── raw/
+│   │   └── processed/
+│   ├── notebooks/
+│   ├── models/
+│   ├── reports/
+│   │   └── figures/
+│   └── final_report.md
+│
+└── Project_2_Financial_Stress/
+    ├── artifacts/
+    ├── App.py
+    ├── Financial Stress (Capstone Project).ipynb
+    ├── README.md
+    ├── requirements.txt
+    ├── financial_stress_model.joblib
+    ├── feature_columns.joblib
+    └── risk_threshold.joblib
 
-## How to run
-Run the notebooks in number order. Each one uses the file made by the one before it.
+11. Conclusion
 
-| Notebook | Uses | Saves |
-|---|---|---|
-| 01_data_cleaning | data/raw/train.csv | data/processed/climate_clean.csv |
-| 02_visualization and 03_eda | climate_clean.csv | charts |
-| 04_feature_engineering | climate_clean.csv | data/processed/climate_features.csv |
-| 05_modeling | climate_features.csv | reports/model_comparison.csv |
-| 06_evaluation_optimization | climate_features.csv | models/ (final_model, model_train80, model_info), reports/final_metrics.csv |
+These two capstone projects demonstrate the application of data science and machine learning techniques to practical problems.
 
-## Main results
-- **Final model:**
-- tuned Gradient Boosting.
--  On the validation set (630 records the model never saw while learning) it gets accuracy 0.76 and ROC-AUC 0.84.
-- **Compared with a simple rule**
-- (age 4 or below = climate sensitive, about 74% accuracy), the model finds more of the climate sensitive deaths (about 89% against 74%), but gives more false alarms.
-- **What drives it:** age, and a change in how deaths were labelled around 2018 (mostly babies). Same-day weather adds nothing in this data.
-- **Where it works:** new records from the same years, and new places in the same area. It does not hold for later years (ROC-AUC falls to about 0.60 when it is trained on 2007 to 2017 and tested on 2018 to 2022).
-- **Which model the scores belong to:** the scores above come from the model trained on 80% of the train file. After testing, the same model with the same settings was trained again on all 3,146 records and saved as `models/final_model.joblib`. That refitted model has seen every record, so its own score cannot be measured.
+The climate risk project explores mortality patterns and predictive modelling using demographic and climate-related information.
 
-The full write-up is in `reports/final_report.md`.
+The financial stress project applies transaction-based machine learning to identify potential liquidity stress among mobile-money customers.
 
-Files in `models/`:
-- `final_model.joblib`: the final model, refitted on all training records
-- `model_train80.joblib`: the model trained on 80% of the records, which the scores come from
-- `model_info.json`: settings, number of rows, scores and the 35 feature names
+Together, the projects demonstrate practical experience in data preparation, exploratory analysis, visualization, feature engineering, model development, evaluation and interpretation.
 
-Libraries needed: pandas, numpy, matplotlib, seaborn, scikit-learn, scipy, job lib, jupyterlab
+---
 
-## Columns
-| Column | Meaning |
-|---|---|
-| ID | Record ID |
-| zone | Rural or Peri_urban |
-| gender | Male or Female |
-| deathdate | Date of death |
-| age | Age at death |
-| avg_temperature, max_temperature, min_temperature | Temperature at that place and date |
-| precipitation | Rainfall at that place and date |
-| latitude, longitude | Coordinates |
-| location | Place of death |
-| is_climate_sensitive | Target |
-| location_name, district | Added during cleaning 
-Data Analysis and Visualisation
-The project will explore climate-related mortality patterns using statistical analysis and data visualisation.
-The analysis will focus on:
-Age distribution of recorded deaths.
-Gender distribution of mortality records.
-Differences between rural and peri-urban locations.
-Temperature patterns, including average, maximum and minimum temperatures.
-Rainfall and precipitation patterns.
-Geographical distribution of recorded deaths.
-Relationships between climate variables and the climate-sensitive target variable.
-Visualisations will be created using Matplotlib and Seaborn to communicate important patterns and relationships in the dataset.
+DSA 2.0 | Data Science and Machine Learning | Group 175
 
